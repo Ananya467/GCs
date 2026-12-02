@@ -1,0 +1,15 @@
+*.npz
+*.fits
+*.png
+*.rms
+*.fit
+*.ascii
+*.sim
+*.mcfit
+*.mcfit2
+*.jpeg
+*.f
+*.o
+*.m
+__pycache__/
+.DS_Store

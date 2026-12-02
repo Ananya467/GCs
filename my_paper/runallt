@@ -1,0 +1,57 @@
+ddir=$(pwd)
+modname=$5
+libn=m$1b$2v$3r$4n${modname}
+base=${ddir}/base
+res=${ddir}/res
+
+cd /tmp
+#cd mods
+
+rm -rf $libn
+mkdir $libn
+cd $libn
+cp -r $base/* .
+
+gden.x << eof
+gden.use
+0.05
+90.
+$2
+$1 1
+3
+$3 $4
+eof
+library.x > /dev/null
+plot.libsos.x
+mv pgplot.ps libsos.ps
+sos2vor.x > /dev/null
+chmod +x varea.script
+varea.script > /dev/null
+vor2vphase.x >/dev/null
+cp phase.vor phase.out
+cp velbin.sav velbin.dat
+seecor.x > /dev/null
+
+head -1 velbin.sav > velbin.dat
+model.x << eof
+0
+1.
+0
+1
+1.e-10
+1
+eof
+seecor2.x
+rm *.vor.* *.nuclei
+rmodel ${libn} ${res} ${modname}
+
+vlook.x << eof
+/cps
+eof
+paste gherm.out ghermd.out > gherm.${libn}
+cp gherm.${libn} ${res}/gherm.${libn}_${modname}
+cp intmom.out ${res}/int.${libn}_${modname}
+chmod a+r ${res}/*.${libn}_${modname}
+
+cd /tmp
+rm -r $libn

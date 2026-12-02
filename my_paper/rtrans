@@ -1,0 +1,12 @@
+name=$1
+name2=$2
+~gebhardt/bin/transvd << eof
+2.6 5.8
+${name}
+0
+0
+0
+eof
+awk '{if($1<-vcut||$1>vcut) print $1,0.,0.,0.; else print $0}' vcut=20 transvd.out > j1
+awk '{if($4<.003) print $1,$2,0.,.003; else print $0}' j1 > ${name2}
+#awk '{if($4<.0001) print $1,$2,0.,.0001; else print $0}' transvd.out > ${name2}
